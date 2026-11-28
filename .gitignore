@@ -1,1 +1,14 @@
-/examples
+/examples/Test_files/assets
+/examples/Test_files/entities
+/examples/Test_files/rendering
+/examples/Test_files/systems
+build*/
+cmake-build-*/
+.vs/
+.vscode/
+*.obj
+*.o
+*.dll
+*.so
+*.dylib
+*.exe
