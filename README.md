@@ -8,4 +8,4 @@
 
 -----------------------------
 # Screenshots
-<img src="towerDefense.png" width="800px;" alt="Demo 1"/>
+<img src="towerDefense.png" width="1000px;" alt="Demo 1"/>
