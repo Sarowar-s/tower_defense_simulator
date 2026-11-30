@@ -1,0 +1,154 @@
+{
+  "tile_size": [
+    64,
+    64
+  ],
+  "columns": 4,
+  "rows": 4,
+  "tiles": [
+    {
+      "file": "tiles/floor_plain.png",
+      "width": 64,
+      "height": 64,
+      "grid": [
+        0,
+        0
+      ]
+    },
+    {
+      "file": "tiles/floor_hazard.png",
+      "width": 64,
+      "height": 64,
+      "grid": [
+        1,
+        0
+      ]
+    },
+    {
+      "file": "tiles/floor_damaged.png",
+      "width": 64,
+      "height": 64,
+      "grid": [
+        2,
+        0
+      ]
+    },
+    {
+      "file": "tiles/floor_grate.png",
+      "width": 64,
+      "height": 64,
+      "grid": [
+        3,
+        0
+      ]
+    },
+    {
+      "file": "tiles/path_horizontal.png",
+      "width": 64,
+      "height": 64,
+      "grid": [
+        0,
+        1
+      ]
+    },
+    {
+      "file": "tiles/path_vertical.png",
+      "width": 64,
+      "height": 64,
+      "grid": [
+        1,
+        1
+      ]
+    },
+    {
+      "file": "tiles/path_corner.png",
+      "width": 64,
+      "height": 64,
+      "grid": [
+        2,
+        1
+      ]
+    },
+    {
+      "file": "tiles/path_t_junction.png",
+      "width": 64,
+      "height": 64,
+      "grid": [
+        3,
+        1
+      ]
+    },
+    {
+      "file": "tiles/path_cross.png",
+      "width": 64,
+      "height": 64,
+      "grid": [
+        0,
+        2
+      ]
+    },
+    {
+      "file": "tiles/path_arrow.png",
+      "width": 64,
+      "height": 64,
+      "grid": [
+        1,
+        2
+      ]
+    },
+    {
+      "file": "tiles/wall_panel.png",
+      "width": 64,
+      "height": 64,
+      "grid": [
+        2,
+        2
+      ]
+    },
+    {
+      "file": "tiles/wall_corner.png",
+      "width": 64,
+      "height": 64,
+      "grid": [
+        3,
+        2
+      ]
+    },
+    {
+      "file": "tiles/entrance_gate.png",
+      "width": 64,
+      "height": 64,
+      "grid": [
+        0,
+        3
+      ]
+    },
+    {
+      "file": "tiles/core_platform.png",
+      "width": 64,
+      "height": 64,
+      "grid": [
+        1,
+        3
+      ]
+    },
+    {
+      "file": "tiles/utility_panel.png",
+      "width": 64,
+      "height": 64,
+      "grid": [
+        2,
+        3
+      ]
+    },
+    {
+      "file": "tiles/energy_node.png",
+      "width": 64,
+      "height": 64,
+      "grid": [
+        3,
+        3
+      ]
+    }
+  ]
+}
