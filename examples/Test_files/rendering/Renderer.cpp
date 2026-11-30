@@ -319,13 +319,13 @@ void Renderer::draw(SDL_Renderer *r, const GameWorld &w, int width, int height, 
         char buf[160];
         std::snprintf(buf, sizeof(buf), "Enemy list: %d nodes | inserts %llu | deletes %llu", w.enemyCount(), w.enemyInsertions, w.enemyDeletions);
         text(r, ox + 12, oy + 54, buf, {174, 240, 213, 255});
-        std::snprintf(buf, sizeof(buf), "Update visits: %llu", w.enemySearches, w.enemyUpdates);
-        text(r, ox + 12, oy + 74, buf, {174, 240, 213, 255});
+        // std::snprintf(buf, sizeof(buf), "Update visits: %llu", w.enemySearches, w.enemyUpdates);
+        // text(r, ox + 12, oy + 74, buf, {174, 240, 213, 255});
         // std::snprintf(buf, sizeof(buf), "Projectile list: %d | +%llu / -%llu", w.projectileCount(), w.projectileInsertions, w.projectileDeletions);
         // text(r, ox + 12, oy + 94, buf, {175, 203, 221, 255});
         // std::snprintf(buf, sizeof(buf), "Target checks: %llu | collision checks: %llu", w.targetChecks, w.collisionChecks);
         // text(r, ox + 12, oy + 114, buf, {175, 203, 221, 255});
-        line(r, ox + 12, oy + 94, ox + iw - 12, oy + 94, {88, 117, 139, 255});
+        line(r, ox + 12, oy + 90, ox + iw - 12, oy + 90, {88, 117, 139, 255});
         text(r, ox + 12, oy + 108, "ENEMY LINKED LIST  (click an enemy to inspect)", {205, 222, 233, 255});
         int row = 0;
         w.enemies.for_each([&](const Enemy &e)

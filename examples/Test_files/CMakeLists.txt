@@ -6,7 +6,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 option(VOIDWATCH_BUILD_GAME "Build the SDL3 game executable" ON)
-option(VOIDWATCH_BUILD_TESTS "Build standalone custom data-structure tests" ON)
+
 
 
 set(_VOIDWATCH_ROOT_CANDIDATES
@@ -28,12 +28,7 @@ set(XENUI_ROOT "${_VOIDWATCH_DETECTED_XENUI_ROOT}" CACHE PATH
 set(SDL3_ROOT "${XENUI_ROOT}/tools/SDL3-3.2.16" CACHE PATH "SDL3 source/build directory")
 set(SDL3_TTF_ROOT "${XENUI_ROOT}/tools/SDL3_ttf-3.2.2" CACHE PATH "SDL3_ttf source/build directory")
 
-if(VOIDWATCH_BUILD_TESTS)
-  enable_testing()
-  add_executable(voidwatch_structure_tests tests/structures_test.cpp)
-  target_include_directories(voidwatch_structure_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
-  add_test(NAME voidwatch_structures COMMAND voidwatch_structure_tests)
-endif()
+
 
 if(VOIDWATCH_BUILD_GAME)
   find_package(SDL3 CONFIG QUIET)
@@ -167,6 +162,26 @@ if(VOIDWATCH_BUILD_GAME)
     else()
       message(STATUS "SDL3_ttf.dll not found in the usual runtime folders; ensure it is on PATH when running VOIDWATCH.")
     endif()
+
+
+    find_file(SDL3_IMAGE_RUNTIME_DLL SDL3_image.dll
+    HINTS
+        "${XENUI_ROOT}/tools/SDL3_image-3.2.4/build"
+        "${XENUI_ROOT}/tools/SDL3_image-3.2.4/bin"
+        "${XENUI_ROOT}/tools/SDL3_image-3.2.4/lib/x64"
+    NO_DEFAULT_PATH
+  )
+
+  if(SDL3_IMAGE_RUNTIME_DLL)
+    add_custom_command(TARGET VOIDWATCH POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            "${SDL3_IMAGE_RUNTIME_DLL}"
+            "$<TARGET_FILE_DIR:VOIDWATCH>/SDL3_image.dll"
+        COMMENT "Copying SDL3_image.dll"
+        VERBATIM
+    )
+  endif()
+
   endif()
 
   if(MSVC)

@@ -9,7 +9,7 @@ REM ==================================================
 
 set "EXAMPLE_DIR=%~dp0"
 set "ROOT_DIR=%EXAMPLE_DIR%..\.."
-set "XENUI_BUILD_DIR=%ROOT_DIR%\build-cmd"
+set "XENUI_BUILD_DIR=%ROOT_DIR%\build"
 set "APP_BUILD_DIR=%EXAMPLE_DIR%build-app"
 
 set "CMAKE=cmake"
@@ -28,7 +28,7 @@ echo ==========================================
 echo BUILD SUCCESSFUL
 echo ==========================================
 echo Executable:
-echo "%APP_BUILD_DIR%\xenui_test.exe"
+echo "%APP_BUILD_DIR%\DeadZone.exe"
 echo.
 pause
 exit /b 0
@@ -122,7 +122,7 @@ if errorlevel 1 (
     exit /b 1
 )
 
-if not exist "%APP_BUILD_DIR%\xenui_test.exe" (
+if not exist "%APP_BUILD_DIR%\DeadZone.exe" (
     echo ERROR: Expected executable was not created.
     exit /b 1
 )
