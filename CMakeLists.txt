@@ -169,7 +169,7 @@ target_include_directories(XenUI
         ${FREETYPE_INCLUDE_DIRS}
         ${OpenGL_INCLUDE_DIR}
      
-
+)
 
 set(FALLBACK_FONT_SOURCE 	"${CMAKE_SOURCE_DIR}/third_party/dejavu-fonts-ttf-2.37/ttf/DejaVuSans.ttf")
 include(GNUInstallDirs) 

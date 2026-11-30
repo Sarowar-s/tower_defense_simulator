@@ -96,7 +96,7 @@ echo.
 
 cd /d "%EXAMPLE_DIR%" || exit /b 1
 
-REM Keep this tested command: it works with our paths.
+REM 
 "%CMAKE%" -G "MinGW Makefiles" -B "build-app"
 
 if errorlevel 1 (

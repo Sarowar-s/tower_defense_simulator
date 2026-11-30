@@ -35,7 +35,7 @@ int main(int argc, char** argv) {
     }
     SDL_SetRenderVSync(renderer, 1);
 
-    // Initialize the framework against this application's SDL window/renderer.
+   
     XenUI::SetWindow(window);
     TextRenderer& textRenderer = TextRenderer::getInstance();
     textRenderer.init(renderer);
@@ -58,8 +58,7 @@ int main(int argc, char** argv) {
     int inspectorX = 16, inspectorY = 16;
     int dragOffsetX = 0, dragOffsetY = 0;
 
-    // These are real retained-mode XenonUI controls; the simulation remains
-    // rendered directly with SDL3 for efficient real-time animation.
+
     ButtonStyle controlStyle;
     controlStyle.bgColor = {43, 58, 72, 255};
     controlStyle.hoverColor = {69, 102, 126, 255};
@@ -83,8 +82,6 @@ int main(int argc, char** argv) {
         [&world]() { world.reset(); },
         16);
 
-    // Live HUD values use the supplied retained-mode XenonUI Label widget.
-    // Their positions are refreshed each frame so the sidebar follows resizing.
     Label waveLabel("WAVE      0", XenUI::PositionParams::Absolute(0, 96), 14,
                     SDL_Color{120, 205, 245, 255});
     Label scoreLabel("SCORE     0", XenUI::PositionParams::Absolute(0, 124), 14,
@@ -112,8 +109,7 @@ int main(int argc, char** argv) {
                 restartButton.recalculateLayout();
             }
 
-            // Keep XenonUI's hover state current. Button.cpp in this local
-            // integration copy handles SDL mouse-motion coordinates correctly.
+
             if (event.type == SDL_EVENT_MOUSE_MOTION) {
                 pauseButton.handleEvent(event);
                 restartButton.handleEvent(event);
@@ -150,8 +146,7 @@ int main(int argc, char** argv) {
                     continue;
                 }
 
-                // The inspector title bar is the drag handle; the rest of the
-                // panel captures clicks so they do not select battlefield units.
+
                 if (inspector && mx >= inspectorX && mx < inspectorX + 430 &&
                     my >= inspectorY && my < inspectorY + 390) {
                     if (my < inspectorY + 36) {
@@ -202,8 +197,7 @@ int main(int argc, char** argv) {
 
         int width = 0, height = 0;
         SDL_GetWindowSize(window, &width, &height);
-        // Run the simulation at 2x speed. The GameWorld delta-time cap is raised
-        // accordingly so the speed-up remains effective on slower frames too.
+
         constexpr float simulationSpeed = 2.0f;
         world.update(dt * simulationSpeed, width - 300, height);
 
@@ -227,14 +221,13 @@ int main(int argc, char** argv) {
         livesLabel.draw(renderer);
         enemiesLabel.draw(renderer);
         projectilesLabel.draw(renderer);
-        // These are fixed HUD controls, so they use a zero camera/view offset.
+
         const SDL_FPoint uiViewOffset{0.0f, 0.0f};
         pauseButton.draw(renderer, uiViewOffset);
         restartButton.draw(renderer, uiViewOffset);
         SDL_RenderPresent(renderer);
     }
 
-    // Release cached font textures while the renderer is still alive.
     textRenderer.clearCache();
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
